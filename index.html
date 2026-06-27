@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Warda · birthday letter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(145deg, #fce9e6 0%, #f8d5d0 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+      padding: 16px;
+      margin: 0;
+      touch-action: manipulation;
+    }
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: #fffbf7;
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 8px 20px rgba(120, 70, 60, 0.2);
+      padding: 28px 24px 36px;
+      position: relative;
+      transition: all 0.2s ease;
+      border: 1px solid #fae1db;
+    }
+    .card::before {
+      content: "💌";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 34px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+      background: #fffbf7;
+      padding: 0 12px;
+      border-radius: 60px;
+    }
+
+    /* front page */
+    .front-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 0 6px;
+    }
+    .front-page h1 {
+      font-size: 2.4rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: #b35e4a;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 8px rgba(180, 80, 60, 0.1);
+    }
+    .front-page .sub {
+      font-size: 0.95rem;
+      color: #9b6b5e;
+      background: #f7eae6;
+      padding: 6px 20px;
+      border-radius: 60px;
+      display: inline-block;
+      margin-bottom: 24px;
+      border: 1px solid #edcdc4;
+    }
+    .brdy-input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 12px;
+    }
+    .brdy-input-group label {
+      font-size: 1rem;
+      color: #6a4c41;
+      font-weight: 500;
+      letter-spacing: 2px;
+      background: #fff2ed;
+      padding: 4px 18px;
+      border-radius: 60px;
+    }
+    .brdy-input-group input {
+      background: #fefaf8;
+      border: 2px solid #edcdc4;
+      border-radius: 60px;
+      padding: 16px 20px;
+      font-size: 1.4rem;
+      text-align: center;
+      letter-spacing: 6px;
+      width: 100%;
+      max-width: 220px;
+      outline: none;
+      color: #553b33;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .brdy-input-group input:focus {
+      border-color: #b35e4a;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(179, 94, 74, 0.1);
+    }
+    .brdy-input-group button {
+      background: #b35e4a;
+      border: none;
+      border-radius: 60px;
+      padding: 14px 40px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 2px;
+      margin-top: 8px;
+      box-shadow: 0 6px 0 #7f4536;
+      transition: all 0.05s linear;
+      cursor: pointer;
+      touch-action: manipulation;
+      width: fit-content;
+      min-width: 140px;
+      border: 1px solid #c4735e;
+    }
+    .brdy-input-group button:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #7f4536;
+    }
+    .fake-hint {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      color: #b48a7e;
+      background: #f7edea;
+      padding: 6px 18px;
+      border-radius: 60px;
+      border: 1px dashed #dbb6ab;
+    }
+
+    /* letter + cake */
+    .letter-content {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeLetter 0.6s ease;
+    }
+    @keyframes fadeLetter {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .letter-paper {
+      background: #fffbf7;
+      padding: 16px 12px 12px;
+      border-radius: 32px;
+      box-shadow: inset 0 0 0 1px #fae1db, 0 8px 16px rgba(120,70,60,0.08);
+    }
+    .letter-paper h2 {
+      color: #b35e4a;
+      font-weight: 300;
+      letter-spacing: 2px;
+      font-size: 1.8rem;
+      border-bottom: 2px dashed #f0d3cb;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .letter-paper p {
+      color: #4d3a32;
+      line-height: 1.6;
+      font-size: 1rem;
+      padding: 0 6px;
+      text-align: left;
+      margin-bottom: 8px;
+    }
+    .letter-paper .sign {
+      text-align: right;
+      font-style: italic;
+      color: #b35e4a;
+      margin-top: 8px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* cake section */
+    .cake-section {
+      background: #fff9f6;
+      border-radius: 48px;
+      padding: 18px 12px 12px;
+      border: 1px solid #f0d3cb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    .cake-section h3 {
+      font-weight: 300;
+      color: #9b6b5e;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .cake-container {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #cakeCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      background: #fff4ef;
+      border-radius: 60px;
+      box-shadow: 0 8px 0 #dbb6ab, 0 12px 24px rgba(100,60,40,0.15);
+      touch-action: none;
+      cursor: pointer;
+      margin: 0 auto;
+    }
+    .cake-hint {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #b48a7e;
+      background: #f7edea;
+      padding: 4px 16px;
+      border-radius: 60px;
+      display: inline-block;
+    }
+    .after-cake-wish {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      background: #f7eae6;
+      padding: 10px 12px;
+      border-radius: 60px;
+      color: #553b33;
+      border: 1px solid #edcdc4;
+      display: none;
+    }
+    .after-cake-wish span {
+      font-weight: 500;
+      color: #b35e4a;
+    }
+
+    /* song player (hidden) */
+    #bgSong {
+      display: none;
+    }
+
+    .error-shake {
+      animation: shake 0.2s ease;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="mainCard">
+    <!-- FRONT PAGE -->
+    <div class="front-page" id="frontPage">
+      <h1>✦ Warda ✦</h1>
+      <div class="sub">🎂 birthday letter</div>
+      <div class="brdy-input-group">
+        <label for="brdyInput">enter your brdy</label>
+        <input type="password" id="brdyInput" placeholder="· · · ·" maxlength="10" inputmode="numeric">
+        <button id="enterBtn">open letter</button>
+      </div>
+      <div class="fake-hint">✨ 2706 ✨</div>
+    </div>
+
+    <!-- LETTER + CAKE (hidden) -->
+    <div class="letter-content" id="letterContent">
+      <div class="letter-paper">
+        <h2>🎈 birdy 🎈</h2>
+        <p>Dear Warda,</p>
+        <p>Wishing you a very happy birthday — a long life filled with joy, warmth, and beautiful moments. You are someone truly special, a person I can call a freidd, someone I trust and care for deeply. </p>
+        <p>May this year bring you everything you dream of, and may you always stay as wonderful as you are. Thank you for being you.</p>
+        <p class="sign">— with all my heart</p>
+      </div>
+
+      <!-- cake section -->
+      <div class="cake-section">
+        <h3>🎂 cut the cake</h3>
+        <div class="cake-container">
+          <canvas id="cakeCanvas" width="300" height="300"></canvas>
+        </div>
+        <div class="cake-hint">👇 slide your finger to cut</div>
+        <div class="after-cake-wish" id="afterCakeWish">
+          🥂 <span>Warda</span>, may your life be as sweet as this cake!<br>
+          Happy birthday, dear freidd 🎉
+        </div>
+      </div>
+    </div>
+
+    <!-- audio (autoplay on letter open) -->
+    <audio id="bgSong" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    (function() {
+      const frontPage = document.getElementById('frontPage');
+      const letterContent = document.getElementById('letterContent');
+      const enterBtn = document.getElementById('enterBtn');
+      const brdyInput = document.getElementById('brdyInput');
+      const cakeCanvas = document.getElementById('cakeCanvas');
+      const ctx = cakeCanvas.getContext('2d');
+      const afterCakeWish = document.getElementById('afterCakeWish');
+      const bgSong = document.getElementById('bgSong');
+
+      // -------- password: 2706 --------
+      const PASSWORD = '2706';
+
+      // -------- letter entry --------
+      function openLetter() {
+        const val = brdyInput.value.trim();
+        if (val === PASSWORD) {
+          // show letter + cake
+          frontPage.style.display = 'none';
+          letterContent.style.display = 'flex';
+          // play song
+          bgSong.volume = 0.5;
+          bgSong.play().catch(() => {});
+          // draw cake
+          drawWholeCake();
+        } else {
+          brdyInput.classList.add('error-shake');
+          setTimeout(() => brdyInput.classList.remove('error-shake'), 300);
+          brdyInput.value = '';
+          brdyInput.focus();
+        }
+      }
+
+      enterBtn.addEventListener('click', openLetter);
+      brdyInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') openLetter();
+      });
+
+      // -------- cake drawing (whole) --------
+      function drawWholeCake() {
+        const w = 300, h = 300;
+        ctx.clearRect(0, 0, w, h);
+
+        // background
+        ctx.fillStyle = '#fff4ef';
+        ctx.fillRect(0, 0, w, h);
+
+        // ---- cake base ----
+        // plate
+        ctx.fillStyle = '#e0cbc2';
+        ctx.shadowColor = 'rgba(0,0,0,0.1)';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.ellipse(150, 260, 110, 18, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // bottom layer
+        ctx.fillStyle = '#d9a58b';
+        ctx.shadowColor = 'rgba(0,0,0,0.1)';
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.ellipse(150, 230, 90, 30, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle = '#c48b72';
+        ctx.beginPath();
+        ctx.ellipse(150, 220, 85, 26, 0, 0, Math.PI*2);
+        ctx.fill();
+
+        // top layer
+        ctx.fillStyle = '#e8b49a';
+        ctx.beginPath();
+        ctx.ellipse(150, 190, 75, 28, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle = '#d9a085';
+        ctx.beginPath();
+        ctx.ellipse(150, 180, 70, 24, 0, 0, Math.PI*2);
+        ctx.fill();
+
+        // frosting drip
+        ctx.fillStyle = '#f5d6c4';
+        for (let i=0; i<12; i++) {
+          let x = 110 + i*8;
+          let y = 180 + Math.sin(i*0.8)*6;
+          ctx.beginPath();
+          ctx.ellipse(x, y+6, 6, 10, 0, 0, Math.PI*2);
+          ctx.fill();
+        }
+
+        // candles
+        const candleColors = ['#f5b0a0', '#f5d0a0', '#b0d0e8', '#e8b0c8', '#b0e0b0'];
+        for (let i=0; i<5; i++) {
+          let cx = 120 + i*25;
+          let cy = 150 - 12;
+          ctx.fillStyle = candleColors[i % candleColors.length];
+          ctx.shadowBlur = 4;
+          ctx.fillRect(cx-3, cy-32, 6, 32);
+          // flame
+          ctx.fillStyle = '#f9d77e';
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = '#f9b84a';
+          ctx.beginPath();
+          ctx.ellipse(cx, cy-36, 6, 10, 0, 0, Math.PI*2);
+          ctx.fill();
+          ctx.fillStyle = '#f9b84a';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.ellipse(cx-2, cy-40, 3, 6, 0, 0, Math.PI*2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        ctx.shadowColor = 'transparent';
+
+        // small decoration: hearts
+        ctx.fillStyle = '#e07070';
+        ctx.font = '18px sans-serif';
+        ctx.fillText('❤️', 130, 120);
+        ctx.fillText('❤️', 200, 130);
+        ctx.fillStyle = '#d9a085';
+        ctx.font = '16px sans-serif';
+        ctx.fillText('✨', 90, 100);
+        ctx.fillText('✨', 220, 90);
+      }
+
+      // -------- cake cutting (finger slide) --------
+      let isCutting = false;
+      let cutProgress = 0; // 0..1
+      let cutDone = false;
+
+      function resetCake() {
+        cutProgress = 0;
+        cutDone = false;
+        afterCakeWish.style.display = 'none';
+        drawWholeCake();
+        // add cutting overlay (initial)
+        drawCutOverlay(0);
+      }
+
+      function drawCutOverlay(progress) {
+        // progress 0..1, we draw a "cut" slice from right side
+        const w = 300, h = 300;
+        // we re-draw whole cake then overlay a dark slice
+        drawWholeCake();
+
+        if (progress <= 0) return;
+
+        // draw a slice that gets "cut away" – we simulate by drawing a dark wedge
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-in'; // clip? but we want dark overlay
+        // simpler: draw a dark wedge that reveals "inside"
+        ctx.globalCompositeOperation = 'source-over';
+        const angle = progress * 1.2; // max ~1.2 rad
+        ctx.beginPath();
+        ctx.moveTo(150, 180);
+        ctx.arc(150, 180, 130, -0.3, -0.3 + angle);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(60, 30, 20, 0.25)';
+        ctx.shadowBlur = 0;
+        ctx.fill();
+
+        // draw a "cut" line
+        ctx.beginPath();
+        ctx.moveTo(150, 180);
+        ctx.lineTo(150 + 130*Math.cos(-0.3 + angle), 180 + 130*Math.sin(-0.3 + angle));
+        ctx.strokeStyle = '#5a3a2a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // sparkle effect
+        if (progress > 0.2) {
+          ctx.fillStyle = '#ffddaa';
+          ctx.font = '20px sans-serif';
+          ctx.fillText('✨', 140 + 60*Math.cos(angle), 160 + 60*Math.sin(angle));
+        }
+        ctx.restore();
+      }
+
+      // touch / mouse events
+      function handleCutStart(e) {
+        if (cutDone) return;
+        e.preventDefault();
+        isCutting = true;
+      }
+
+      function handleCutMove(e) {
+        if (!isCutting || cutDone) return;
+        e.preventDefault();
+        const rect = cakeCanvas.getBoundingClientRect();
+        const scaleX = cakeCanvas.width / rect.width;
+        const scaleY = cakeCanvas.height / rect.height;
+
+        let clientX, clientY;
+        if (e.touches) {
+          clientX = e.touches[0].clientX;
+          clientY = e.touches[0].clientY;
+        } else {
+          clientX = e.clientX;
+          clientY = e.clientY;
+        }
+
+        // relative to canvas
+        let x = (clientX - rect.left) * scaleX;
+        let y = (clientY - rect.top) * scaleY;
+        x = Math.min(300, Math.max(0, x));
+        y = Math.min(300, Math.max(0, y));
+
+        // distance from center (150,180)
+        const dx = x - 150;
+        const dy = y - 180;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 30) return; // too close to center
+
+        // angle from center
+        let angle = Math.atan2(dy, dx);
+        if (angle < -0.5) angle += 2*Math.PI;
+        // map angle to progress 0..1 (from -0.3 rad to ~1.5 rad)
+        let progress = (angle + 0.3) / 1.8;
+        progress = Math.min(1, Math.max(0, progress));
+
+        if (progress > 0.05) {
+          cutProgress = progress;
+          drawCutOverlay(progress);
+        }
+
+        // if progress > 0.85 => cake fully cut
+        if (progress > 0.85 && !cutDone) {
+          cutDone = true;
+          afterCakeWish.style.display = 'block';
+          // draw fully cut (celebration)
+          drawCutOverlay(1);
+          // add extra sparkle
+          ctx.save();
+          ctx.font = '30px sans-serif';
+          ctx.fillStyle = '#f9d77e';
+          ctx.fillText('🎉', 120, 100);
+          ctx.fillText('🎉', 200, 70);
+          ctx.restore();
+          // stop cutting
+          isCutting = false;
+        }
+      }
+
+      function handleCutEnd(e) {
+        e.preventDefault();
+        isCutting = false;
+        // if cut not done, keep progress
+        if (!cutDone && cutProgress > 0.1) {
+          drawCutOverlay(cutProgress);
+        }
+      }
+
+      // attach events
+      cakeCanvas.addEventListener('touchstart', handleCutStart, { passive: false });
+      cakeCanvas.addEventListener('touchmove', handleCutMove, { passive: false });
+      cakeCanvas.addEventListener('touchend', handleCutEnd, { passive: false });
+      cakeCanvas.addEventListener('touchcancel', handleCutEnd, { passive: false });
+
+      cakeCanvas.addEventListener('mousedown', handleCutStart);
+      cakeCanvas.addEventListener('mousemove', handleCutMove);
+      cakeCanvas.addEventListener('mouseup', handleCutEnd);
+      cakeCanvas.addEventListener('mouseleave', handleCutEnd);
+
+      // reset on load
+      resetCake();
+
+      // re-draw on resize (just in case)
+      window.addEventListener('resize', () => {
+        if (letterContent.style.display === 'flex') {
+          if (!cutDone) drawCutOverlay(cutProgress);
+          else drawCutOverlay(1);
+        }
+      });
+
+      // small extra: if user double taps canvas, reset cut (fun)
+      cakeCanvas.addEventListener('dblclick', () => {
+        if (letterContent.style.display === 'flex') {
+          resetCake();
+          afterCakeWish.style.display = 'none';
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
